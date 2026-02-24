@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tail:*)",
+      "Bash(npx cap:*)",
+      "Bash(npm run:*)",
+      "WebFetch(domain:exercisedb.dev)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:static.exercisedb.dev)",
+      "WebFetch(domain:docs.exercisedb.dev)",
+      "WebFetch(domain:rapidapi.com)",
+      "WebSearch",
+      "WebFetch(domain:www.exercisedb.dev)",
+      "WebFetch(domain:edb-docs.up.railway.app)",
+      "WebFetch(domain:zylalabs.com)",
+      "Bash(node:*)"
+    ]
+  }
+}

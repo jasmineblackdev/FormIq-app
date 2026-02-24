@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Form IQ Design System - Athletic Dark Theme */
+
+@layer base {
+  :root {
+    /* Dark theme - Black #0B0D12 */
+    --background: 222 27% 6%;
+    --foreground: 0 0% 100%;
+
+    /* Dark Gray #151822 for cards */
+    --card: 222 22% 11%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 222 22% 11%;
+    --popover-foreground: 0 0% 100%;
+
+    /* Primary Blue #4F8EF7 */
+    --primary: 216 91% 64%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Dark Gray for secondary */
+    --secondary: 222 22% 14%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted Gray #9AA0A6 */
+    --muted: 222 15% 18%;
+    --muted-foreground: 210 5% 63%;
+
+    --accent: 222 22% 16%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Error Red #E74C3C */
+    --destructive: 6 78% 57%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success Green #2ECC71 */
+    --success: 145 63% 49%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning Orange #F39C12 */
+    --warning: 37 90% 51%;
+    --warning-foreground: 222 27% 6%;
+
+    /* Form score colors */
+    --score-excellent: 145 63% 49%;
+    --score-good: 216 91% 64%;
+    --score-fair: 37 90% 51%;
+    --score-poor: 6 78% 57%;
+
+    --border: 222 15% 20%;
+    --input: 222 22% 14%;
+    --ring: 216 91% 64%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(216 91% 64%), hsl(216 91% 54%));
+    --gradient-card: linear-gradient(180deg, hsl(222 22% 13%), hsl(222 27% 6%));
+    --gradient-hero: linear-gradient(180deg, hsl(222 22% 11%) 0%, hsl(222 27% 6%) 100%);
+    --gradient-score-excellent: linear-gradient(135deg, hsl(145 63% 49%), hsl(145 63% 39%));
+    --gradient-score-good: linear-gradient(135deg, hsl(216 91% 64%), hsl(216 91% 54%));
+
+    /* Shadows */
+    --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.5);
+    --shadow-elevated: 0 8px 32px -8px hsl(0 0% 0% / 0.6);
+    --shadow-glow: 0 0 40px -10px hsl(216 91% 64% / 0.3);
+
+    --sidebar-background: 222 27% 6%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 216 91% 64%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 22% 14%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 222 15% 20%;
+    --sidebar-ring: 216 91% 64%;
+  }
+
+  .dark {
+    --background: 222 27% 6%;
+    --foreground: 0 0% 100%;
+    --card: 222 22% 11%;
+    --card-foreground: 0 0% 100%;
+    --popover: 222 22% 11%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 216 91% 64%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 22% 14%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 222 15% 18%;
+    --muted-foreground: 210 5% 63%;
+    --accent: 222 22% 16%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 6 78% 57%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 15% 20%;
+    --input: 222 22% 14%;
+    --ring: 216 91% 64%;
+    --sidebar-background: 222 27% 6%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 216 91% 64%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 22% 14%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 222 15% 20%;
+    --sidebar-ring: 216 91% 64%;
+  }
+}
+
+@layer base {
+  html, body {
+    height: 100%;
+    width: 100%;
+    /* Prevent iOS bounce on the root */
+    overscroll-behavior: none;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  * {
+    @apply border-border;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Prevent iOS from zooming in when an input is focused (requires font-size >= 16px) */
+  input, textarea, select {
+    font-size: max(16px, 1em);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    /* No body-level safe area padding — applied per-component instead */
+  }
+
+  #root {
+    /* Lock root to the true visible viewport height */
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Safe area inset utilities */
+  .pt-safe { padding-top: env(safe-area-inset-top); }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .pl-safe { padding-left: env(safe-area-inset-left); }
+  .pr-safe { padding-right: env(safe-area-inset-right); }
+  .mt-safe { margin-top: env(safe-area-inset-top); }
+  .mb-safe { margin-bottom: env(safe-area-inset-bottom); }
+
+  /* Responsive content centering for iPhone + iPad */
+  .app-content {
+    width: 100%;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Form score utilities */
+  .score-excellent {
+    color: hsl(var(--score-excellent));
+  }
+
+  .score-good {
+    color: hsl(var(--score-good));
+  }
+
+  .score-fair {
+    color: hsl(var(--score-fair));
+  }
+
+  .score-poor {
+    color: hsl(var(--score-poor));
+  }
+
+  .bg-score-excellent {
+    background-color: hsl(var(--score-excellent));
+  }
+
+  .bg-score-good {
+    background-color: hsl(var(--score-good));
+  }
+
+  .bg-score-fair {
+    background-color: hsl(var(--score-fair));
+  }
+
+  .bg-score-poor {
+    background-color: hsl(var(--score-poor));
+  }
+
+  /* Hide scrollbars while preserving scroll functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Animation utilities */
+  .animate-pulse-subtle {
+    animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-subtle {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out;
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.3s ease-out;
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}

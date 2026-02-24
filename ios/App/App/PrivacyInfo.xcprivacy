@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+
+    <!-- FormIQ does NOT track users across apps or websites -->
+    <key>NSPrivacyTracking</key>
+    <false/>
+
+    <!-- No tracking domains -->
+    <key>NSPrivacyTrackingDomains</key>
+    <array/>
+
+    <!-- Sensitive API usage declarations (required by Apple since May 2024) -->
+    <key>NSPrivacyAccessedAPITypes</key>
+    <array>
+        <dict>
+            <!-- NSUserDefaults: used internally by the Capacitor framework
+                 to store plugin configuration and app preferences -->
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <!-- CA92.1: App functionality — storing user-facing app preferences -->
+                <string>CA92.1</string>
+            </array>
+        </dict>
+    </array>
+
+    <!-- Data collected by FormIQ:
+         - Video frames are sent to our AI service for form analysis only.
+           Frames are not stored on our servers after analysis completes.
+         - Exercise history (score, date, duration) is stored locally on device only.
+         - No personal identifiers are collected or transmitted. -->
+    <key>NSPrivacyCollectedDataTypes</key>
+    <array/>
+
+</dict>
+</plist>
